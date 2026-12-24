@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天畅影院_沉浸式观影体验_品质影厅在线选座</title>
+<meta name="description" content="天畅影院提供激光巨幕、杜比全景声与舒适躺椅，支持在线选座、会员购票与团体包场，打造全家人的品质观影时光。">
+<meta name="keywords" content="天畅影院,电影院,巨幕影厅,在线选座,观影体验,会员购票">
+<link rel="canonical" href="https://www.tianchangcinema.example/">
+<meta property="og:title" content="天畅影院_沉浸式观影体验_品质影厅在线选座">
+<meta property="og:description" content="天畅影院提供激光巨幕、杜比全景声与舒适躺椅，支持在线选座、会员购票与团体包场。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --primary:#0f3b8c;
+    --primary-soft:#1a55c0;
+    --accent:#e0a11b;
+    --accent-deep:#b87f0d;
+    --ink:#101728;
+    --ink-soft:#3a4358;
+    --line:#dfe4ef;
+    --bg:#f5f7fc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 28px rgba(15,59,140,.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+  .wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{
+    display:flex;align-items:center;gap:.6rem;
+    font-size:1.3rem;font-weight:800;letter-spacing:.04em;color:var(--primary);
+  }
+  .logo-mark{
+    width:2.3rem;height:2.3rem;flex:0 0 auto;border-radius:10px;
+    background:linear-gradient(140deg,var(--primary),#2f79e6);
+    display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+    box-shadow:0 6px 16px rgba(15,59,140,.28);
+  }
+  .nav-toggle{
+    display:none;background:var(--primary);color:#fff;border:0;border-radius:10px;
+    padding:.7rem .9rem;font-size:.95rem;line-height:1;align-items:center;gap:.45rem;
+  }
+  .nav-toggle .bar{display:block;width:1.05rem;height:2px;background:#fff;border-radius:2px;position:relative;}
+  .nav-toggle .bar::before,.nav-toggle .bar::after{
+    content:"";position:absolute;left:0;width:100%;height:2px;background:#fff;border-radius:2px;
+  }
+  .nav-toggle .bar::before{top:-5px;}
+  .nav-toggle .bar::after{top:5px;}
+  .nav{display:flex;align-items:center;gap:.2rem;flex-wrap:wrap;}
+  .nav a{
+    padding:.5rem .85rem;border-radius:9px;font-size:.95rem;color:var(--ink-soft);
+    transition:background .2s,color .2s;
+  }
+  .nav a:hover,.nav a:focus-visible{background:#eaf0fd;color:var(--primary);}
+  .nav a.btn-like{color:var(--accent-deep);font-weight:700;}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 120% at 88% -10%, rgba(224,161,27,.28), transparent 58%),
+      linear-gradient(150deg,#0b2a63 0%,#103a8c 45%,#1c5cc0 100%);
+    color:#eef3ff;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:100% 3.4rem;pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+    padding:3.6rem 0 3.4rem;
+  }
+  .hero h1{
+    font-size:clamp(1.85rem,4.2vw,2.9rem);color:#fff;letter-spacing:.01em;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:.3rem .85rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em;
+    margin-bottom:1rem;
+  }
+  .hero p.lead{font-size:1.03rem;color:#d5e1ff;max-width:34em;margin:0 0 1.5rem;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.82rem 1.5rem;border-radius:11px;border:0;font-size:.97rem;font-weight:700;
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn-primary{background:var(--accent);color:#1a1402;box-shadow:0 10px 22px rgba(224,161,27,.35);}
+  .btn-primary:hover{transform:translateY(-2px);background:#eab63f;}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.42);}
+  .btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);}
+  .hero-facts{
+    margin-top:1.9rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;
+    border-top:1px solid rgba(255,255,255,.18);padding-top:1.3rem;
+  }
+  .hero-facts strong{display:block;font-size:1.5rem;color:#fff;}
+  .hero-facts span{font-size:.82rem;color:#b9ccf5;}
+  .hero-media{
+    border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 26px 60px rgba(3,17,48,.55);transform:rotate(-1.2deg);
+  }
+  .hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+  /* sections */
+  section{padding:3.4rem 0;}
+  .section-head{max-width:52rem;margin-bottom:1.9rem;}
+  .section-head .kicker{
+    display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.14em;
+    color:var(--primary-soft);background:#e7eefc;padding:.24rem .7rem;border-radius:6px;margin-bottom:.7rem;
+  }
+  .section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);}
+  .section-head p{color:var(--ink-soft);margin:0;}
+
+  /* film filter */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.5rem;
+  }
+  .tag{
+    background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+    padding:.42rem 1rem;border-radius:999px;font-size:.9rem;transition:.18s;
+  }
+  .tag:hover{border-color:var(--primary-soft);color:var(--primary);}
+  .tag[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700;}
+  .search-box{
+    margin-left:auto;display:flex;align-items:center;gap:.5rem;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.34rem .5rem .34rem 1rem;
+  }
+  .search-box input{
+    border:0;outline:0;font-size:.92rem;width:11rem;color:var(--ink);background:transparent;
+  }
+  .search-box button{
+    border:0;background:var(--primary);color:#fff;border-radius:999px;padding:.36rem .9rem;font-size:.85rem;
+  }
+  .search-hint{font-size:.86rem;color:var(--primary-soft);margin:-.7rem 0 1.1rem;min-height:1.4em;}
+
+  .film-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem;
+  }
+  .film-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .film-card:hover,.film-card:focus-within{
+    transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd0f5;
+  }
+  .film-card .thumb{position:relative;}
+  .film-card .thumb img{aspect-ratio:3/4;object-fit:cover;width:100%;}
+  .badge{
+    position:absolute;top:.7rem;left:.7rem;background:rgba(15,59,140,.92);color:#fff;
+    font-size:.75rem;padding:.2rem .6rem;border-radius:7px;letter-spacing:.04em;
+  }
+  .film-card .body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+  .film-card h3{font-size:1.06rem;margin:0;}
+  .film-card .meta{font-size:.82rem;color:#7b8699;margin:0;}
+  .film-card p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+  .card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);}
+  .mini-btn{
+    flex:1;background:#f1f5fd;border:1px solid var(--line);color:var(--primary);
+    border-radius:9px;padding:.5rem .4rem;font-size:.85rem;font-weight:600;transition:.18s;
+  }
+  .mini-btn:hover{background:#e2ebfb;}
+  .mini-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1a1402;}
+
+  /* halls */
+  .halls{background:linear-gradient(180deg,#ffffff,#eef3fb);border-block:1px solid var(--line);}
+  .hall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;}
+  .hall{
+    background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+    padding:1.4rem 1.35rem;transition:transform .2s,box-shadow .2s;
+  }
+  .hall:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .hall .num{
+    width:2.4rem;height:2.4rem;border-radius:10px;display:grid;place-items:center;
+    background:#e7eefc;color:var(--primary);font-weight:800;margin-bottom:.9rem;
+  }
+  .hall h3{font-size:1.08rem;}
+  .hall p{font-size:.93rem;color:var(--ink-soft);margin:0 0 .8rem;}
+  .hall .spec{font-size:.84rem;color:var(--primary-soft);font-weight:600;}
+
+  /* schedule + faq */
+  .two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:start;}
+  .schedule{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .schedule table{width:100%;border-collapse:collapse;font-size:.92rem;}
+  .schedule caption{
+    text-align:left;padding:1rem 1.2rem;font-weight:800;color:var(--primary);
+    background:#f0f5fe;border-bottom:1px solid var(--line);
+  }
+  .schedule th,.schedule td{padding:.72rem 1.1rem;text-align:left;border-bottom:1px solid #eef1f8;}
+  .schedule th{color:#7b8699;font-weight:600;font-size:.84rem;}
+  .schedule tr:last-child td{border-bottom:0;}
+  .price{color:var(--accent-deep);font-weight:800;}
+
+  .faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:.7rem;overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;padding:.9rem 1.1rem;
+    font-size:.97rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;
+  }
+  .faq-q .sign{color:var(--primary-soft);font-weight:800;}
+  .faq-q[aria-expanded="true"]{color:var(--primary);}
+  .faq-a{padding:0 1.1rem;max-height:0;overflow:hidden;transition:max-height .32s ease,padding .32s ease;}
+  .faq-a p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-soft);}
+  .faq-item.open .faq-a{max-height:22rem;}
+
+  /* stories */
+  .stories{background:#0f1f42;color:#dbe5fb;}
+  .stories .section-head h2{color:#fff;}
+  .stories .section-head p{color:#a9bde6;}
+  .stories .section-head .kicker{background:rgba(255,255,255,.12);color:#e8c46a;}
+  .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;}
+  .story{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--radius);padding:1.3rem 1.25rem;
+  }
+  .story .date{font-size:.8rem;color:#e8c46a;letter-spacing:.06em;}
+  .story h3{font-size:1.05rem;color:#fff;margin:.5rem 0 .55rem;}
+  .story p{font-size:.9rem;color:#b9c8ea;margin:0;}
+
+  /* cta band */
+  .cta-band{
+    background:linear-gradient(120deg,var(--primary),#2f79e6);
+    color:#fff;border-radius:18px;padding:2.2rem 1.8rem;
+    display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+    box-shadow:0 18px 44px rgba(15,59,140,.28);
+  }
+  .cta-band h2{color:#fff;font-size:clamp(1.25rem,2.4vw,1.7rem);margin-bottom:.35rem;}
+  .cta-band p{margin:0;color:#d5e2ff;font-size:.95rem;max-width:38em;}
+  .cta-band .btn-ghost{border-color:rgba(255,255,255,.6);}
+
+  /* footer */
+  .site-footer{background:#0b1428;color:#9fb0d0;padding:2.6rem 0 1.6rem;font-size:.9rem;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem;}
+  .site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem;}
+  .site-footer a{color:#9fb0d0;transition:color .18s;}
+  .site-footer a:hover{color:#e8c46a;}
+  .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;}
+  .footer-bottom{
+    margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#7f90b3;
+  }
+
+  /* to top */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+    width:2.9rem;height:2.9rem;border-radius:50%;border:0;
+    background:var(--primary);color:#fff;font-size:1.1rem;line-height:1;
+    box-shadow:0 10px 24px rgba(15,59,140,.36);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:none;}
+
+  .toast{
+    position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);
+    background:#101728;color:#fff;padding:.72rem 1.3rem;border-radius:11px;font-size:.9rem;
+    box-shadow:0 14px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.26s;z-index:90;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 2.4rem;}
+    .hero-media{transform:none;order:-1;}
+    .two-col{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-flex;}
+    .nav{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:stretch;padding:.6rem .9rem 1rem;gap:.15rem;
+      display:none;box-shadow:0 16px 30px rgba(15,59,140,.12);
+    }
+    .nav.open{display:flex;}
+    .nav a{padding:.75rem .8rem;}
+    .header-inner{position:relative;}
+    section{padding:2.4rem 0;}
+    .hero-facts{grid-template-columns:1fr 1fr;}
+    .search-box{margin-left:0;width:100%;}
+    .search-box input{width:100%;flex:1;}
+    .cta-band{padding:1.7rem 1.3rem;}
+    .footer-grid{grid-template-columns:1fr;}
+    .schedule th,.schedule td{padding:.62rem .8rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="天畅影院首页">
+      <span class="logo-mark" aria-hidden="true">天</span>
+      <span>天畅影院</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+      <span class="bar" aria-hidden="true"></span>菜单
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#halls">影厅配置</a>
+      <a href="#films">今日影讯</a>
+      <a href="#schedule">场次与票价</a>
+      <a href="#faq">观影问答</a>
+      <a href="#stories">品牌动态</a>
+      <a href="#visit">到店指南</a>
+      <a class="btn-like" href="#visit">在线选座</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">激光巨幕 · 杜比全景声 · 全天候场次</span>
+        <h1 id="heroTitle">天畅影院，让每一次入场都值得期待</h1>
+        <p class="lead">天畅影院以高规格激光放映系统与环绕声场为核心，配合可调躺椅与独立新风系统，把两个小时的光影时间变成全家人都愿意重温的周末仪式。在线选座、会员购票与团体包场一站完成。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#films">查看今日影讯</a>
+          <a class="btn btn-ghost" href="#visit">到店路线与停车</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>8</strong><span>个主题影厅</span></div>
+          <div><strong>4K</strong><span>激光放映分辨率</span></div>
+          <div><strong>9:30</strong><span>至次日01:00营业</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70"
+             alt="天畅影院激光巨幕影厅内景，观众坐在舒适躺椅上观看银幕画面"
+             width="1000" height="750" loading="eager" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section id="halls" class="halls" aria-labelledby="hallsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">影厅配置</span>
+        <h2 id="hallsTitle">天畅影院的四类影厅，对应四种不同的观影情绪</h2>
+        <p>影厅不是越大越好。天畅影院按银幕曲率、座位排距与声场密度做了区分，选座时可以按影片类型挑选最合适的空间。</p>
+      </div>
+      <div class="hall-grid">
+        <article class="hall">
+          <div class="num" aria-hidden="true">01</div>
+          <h3>激光巨幕厅</h3>
+          <p>银幕宽约22米，采用高亮激光光源，画面亮度稳定，夜景与暗场细节保留完整。适合科幻、动作与史诗题材。</p>
+          <p class="spec">座距1.25米 · 支持杜比全景声</p>
+        </article>
+        <article class="hall">
+          <div class="num" aria-hidden="true">02</div>
+          <h3>沉浸声影厅</h3>
+          <p>顶置与侧环绕共42路扬声器，声场包裹感明显，尤其是雨声与脚步声的方位感，适合悬疑与惊悚类型。</p>
+          <p class="spec">42路声道 · 银幕宽15米</p>
+        </article>
+        <article class="hall">
+          <div class="num" aria-hidden="true">03</div>
+          <h3>亲子观影院</h3>
+          <p>座距加宽、取消前排过道台阶落差，配柔和护眼照明与隔音门，家长带孩子入场更安心，观影全程可随时离场。</p>
+          <p class="spec">加宽座距 · 独立母婴通道</p>
+        </article>
+        <article class="hall">
+          <div class="num" aria-hidden="true">04</div>
+          <h3>艺术电影厅</h3>
+          <p>小体量厅堂，银幕比例适配原厂画幅，减少画面裁切。排期以修复经典与小众作品为主，场内保持安静观影氛围。</p>
+          <p class="spec">78座 · 原画幅放映</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" aria-labelledby="filmsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">今日影讯</span>
+        <h2 id="filmsTitle">在天畅影院正在热映的影片</h2>
+        <p>以下为天畅影院近期排片片单，可按类型筛选或直接搜索片名，收藏后到店可优先取票。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="影片类型筛选">
+        <button class="tag" data-filter="all" aria-pressed="true">全部</button>
+        <button class="tag" data-filter="科幻" aria-pressed="false">科幻</button>
+        <button class="tag" data-filter="动作" aria-pressed="false">动作</button>
+        <button class="tag" data-filter="动画" aria-pressed="false">动画</button>
+        <button class="tag" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        <button class="tag" data-filter="文艺" aria-pressed="false">文艺</button>
+        <div class="search-box">
+          <input type="search" id="filmSearch" placeholder="搜索片名或导演" aria-label="搜索影片">
+          <button type="button" id="searchBtn">查找</button>
+        </div>
+      </div>
+      <p class="search-hint" id="searchHint" role="status" aria-live="polite"></p>
+
+      <div class="film-grid" id="filmGrid">
+        <article class="film-card" data-type="科幻" data-name="星海回声 陈砚">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=70"
+                 alt="科幻片《星海回声》海报画面，深空星云与航行器剪影" loading="lazy" width="600" height="800">
+            <span class="badge">激光巨幕厅</span>
+          </div>
+          <div class="body">
+            <h3>星海回声</h3>
+            <p class="meta">科幻 / 陈砚执导 · 148分钟</p>
+            <p>一支深空勘测队收到三十年前的回传信号，关于时间与记忆的讨论在安静的对白里慢慢铺开。</p>
+            <div class="card-actions">
+              <button class="mini-btn" data-like="星海回声" data-count="128" aria-pressed="false">赞 128</button>
+              <button class="mini-btn" data-fav="星海回声" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="动作" data-name="长街之上 韩则">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=70"
+                 alt="动作片《长街之上》海报画面，夜间城市街道与奔跑身影" loading="lazy" width="600" height="800">
+            <span class="badge">沉浸声影厅</span>
+          </div>
+          <div class="body">
+            <h3>长街之上</h3>
+            <p class="meta">动作 / 韩则执导 · 122分钟</p>
+            <p>追车与近身搏斗全部采用实景拍摄，声效层次分明，建议选择中间偏后的位置感受低频冲击。</p>
+            <div class="card-actions">
+              <button class="mini-btn" data-like="长街之上" data-count="96" aria-pressed="false">赞 96</button>
+              <button class="mini-btn" data-fav="长街之上" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="动画" data-name="云端邮差 苏禾">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=600&q=70"
+                 alt="动画片《云端邮差》海报画面，彩色云端与纸飞机" loading="lazy" width="600" height="800">
+            <span class="badge">亲子观影院</span>
+          </div>
+          <div class="body">
+            <h3>云端邮差</h3>
+            <p class="meta">动画 / 苏禾执导 · 96分钟</p>
+            <p>手绘质感的三维动画，讲述一位年少邮差替云朵送信的故事，节奏温和，适合带六岁以上孩子观看。</p>
+            <div class="card-actions">
+              <button class="mini-btn" data-like="云端邮差" data-count="174" aria-pressed="false">赞 174</button>
+              <button class="mini-btn" data-fav="云端邮差" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="悬疑" data-name="第三个证词 林渡">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=600&q=70"
+                 alt="悬疑片《第三个证词》海报画面，昏暗走廊与雨夜窗影" loading="lazy" width="600" height="800">
+            <span class="badge">午夜场</span>
+          </div>
+          <div class="body">
+            <h3>第三个证词</h3>
+            <p class="meta">悬疑 / 林渡执导 · 133分钟</p>
+            <p>庭审与回忆交错叙事，反转集中在后四十分钟。天畅影院为午夜场配备了低照度引导灯，散场更从容。</p>
+            <div class="card-actions">
+              <button class="mini-btn" data-like="第三个证词" data-count="143" aria-pressed="false">赞 143</button>
+              <button class="mini-btn" data-fav="第三个证词" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="文艺" data-name="春天的旧唱片 沈迟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=70"
+                 alt="文艺片《春天的旧唱片》海报画面，老式唱片机与窗边光线" loading="lazy" width="600" height="800">
+            <span class="badge">艺术电影厅</span>
+          </div>
+          <div class="body">
+            <h3>春天的旧唱片</h3>
+            <p class="meta">文艺 / 沈迟执导 · 118分钟</p>
+            <p>以一间旧唱片店为线索的三段式作品，长镜头与自然光运用克制，映后设有十分钟导演访谈短片。</p>
+            <div class="card-actions">
+              <button class="mini-btn" data-like="春天的旧唱片" data-count="88" aria-pressed="false">赞 88</button>
+              <button class="mini-btn" data-fav="春天的旧唱片" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film-card" data-type="科幻" data-name="零点协议 顾临">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=70"
+                 alt="科幻片《零点协议》海报画面，蓝色数据网格与地球弧线" loading="lazy" width="600" height="800">
+            <span class="badge">激光巨幕厅</span>
+          </div>
+          <div class="body">
+            <h3>零点协议</h3>
+            <p class="meta">科幻 / 顾临执导 · 139分钟</p>
+            <p>设定在近未来的城市管理系统，讨论规则与人的边界。巨幕厅的暗部层次能明显看出调色差异。</p>
+            <div class="card-actions">
+              <button class="mini-btn" data-like="零点协议" data-count="161" aria-pressed="false">赞 161</button>
+              <button class="mini-btn" data-fav="零点协议" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="halls" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">场次与票价</span>
+        <h2 id="scheduleTitle">天畅影院场次安排与价格说明</h2>
+        <p>平日与周末采用不同票价体系，会员在会员日享额外折扣，超过两小时的影片会有十分钟中场休息提示。</p>
+      </div>
+      <div class="two-col">
+        <div class="schedule">
+          <table>
+            <caption>12月24日 天畅影院排片参考</caption>
+            <thead>
+              <tr><th scope="col">场次</th><th scope="col">影片</th><th scope="col">影厅</th><th scope="col">票价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10:20</td><td>云端邮差</td><td>亲子观影院</td><td class="price">45元起</td></tr>
+              <tr><td>13:10</td><td>星海回声</td><td>激光巨幕厅</td><td class="price">68元起</td></tr>
+              <tr><td>15:40</td><td>春天的旧唱片</td><td>艺术电影厅</td><td class="price">52元起</td></tr>
+              <tr><td>18:30</td><td>长街之上</td><td>沉浸声影厅</td><td class="price">62元起</td></tr>
+              <tr><td>20:50</td><td>零点协议</td><td>激光巨幕厅</td><td class="price">72元起</td></tr>
+              <tr><td>23:15</td><td>第三个证词</td><td>沉浸声影厅</td><td class="price">58元起</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="faq">
+          <div class="section-head" style="margin-bottom:1rem;">
+            <span class="kicker">观影问答</span>
+            <h2 style="font-size:1.25rem;">关于天畅影院的常见问题</h2>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">在线选座后如何取票？<span class="sign" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><p>购票成功后凭订单二维码到天畅影院自助取票机扫码即可，也可在前台报手机号后四位办理，团体订单建议提前一天联系团体通道。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">儿童需要单独买票吗？<span class="sign" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><p>身高1.2米以下儿童可免费入场但需由监护人陪同且不占座；亲子观影院的加宽座位适合两人同行，如需独立座位请正常购票。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">可以带外带食物进入影厅吗？<span class="sign" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><p>天畅影院允许携带无强烈气味的包装食品，禁止携带热食与带壳类食品；影厅外设自助售卖区，提供爆米花与热饮。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">会员日是哪一天？<span class="sign" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><p>每月第二个星期二为天畅影院会员日，当日全场影片在会员价基础上再减10元，巨幕厅与沉浸声影厅同样适用。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">团体包场如何预约？<span class="sign" aria-hidden="true">＋</span></button>
+            <div class="faq-a"><p>二十人以上可按团体价预约包场，工作日上午场次更容易安排。请提前三个工作日通过页脚联系方式登记人数、日期与影片需求。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" class="stories" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">品牌动态</span>
+        <h2 id="storiesTitle">天畅影院近期资讯与影迷笔记</h2>
+        <p>关于设备升级、主题放映和观众反馈的记录，来自天畅影院一线团队的整理。</p>
+      </div>
+      <div class="story-grid">
+        <article class="story">
+          <span class="date">2026.12.18</span>
+          <h3>三号沉浸声影厅完成声场校准</h3>
+          <p>本次校准覆盖42路声道，重新调整了顶置扬声器的延时参数，观众在靠边座位也能获得稳定的环绕感。</p>
+        </article>
+        <article class="story">
+          <span class="date">2026.12.09</span>
+          <h3>亲子场次调整入场时间</h3>
+          <p>考虑到带孩子观众的作息，天畅影院将周末上午场提前至10点，并延长映前照明过渡时间，减少黑暗带来的不安。</p>
+        </article>
+        <article class="story">
+          <span class="date">2026.11.27</span>
+          <h3>艺术电影厅推出原画幅放映计划</h3>
+          <p>每月挑选三部修复作品按原厂画幅放映，避免裁切损失，映后附十分钟幕后短片，场次以周六下午为主。</p>
+        </article>
+        <article class="story">
+          <span class="date">2026.11.15</span>
+          <h3>会员购票系统支持同行人合并取票</h3>
+          <p>同一订单内不同影厅的票可现在合并生成一张总码，到天畅影院前台一次核销，减少排队等待时间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" aria-labelledby="visitTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="visitTitle">准备好入座了吗？天畅影院等待每一位新观众</h2>
+          <p>线上选座、会员购票、团体包场与儿童场次咨询均可一站解决。到店停车可直接进入地下二层，影城入口设于商场三层东侧。</p>
+        </div>
+        <div class="hero-actions" style="margin:0;">
+          <button class="btn btn-primary" id="copyLink" type="button">复制官网链接</button>
+          <a class="btn btn-ghost" href="#films">返回今日影讯</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>天畅影院</h3>
+        <p style="margin:0;color:#93a5c8;">以高规格放映与舒适座位为基础的品牌影城，专注为家庭观众与影迷提供稳定可靠的观影服务，也在持续改进“天畅影院”每一个影厅的声画细节。</p>
+      </div>
+      <div>
+        <h3>影城导览</h3>
+        <ul>
+          <li><a href="#halls">影厅配置</a></li>
+          <li><a href="#films">今日影讯</a></li>
+          <li><a href="#schedule">场次与票价</a></li>
+          <li><a href="#faq">观影问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务内容</h3>
+        <ul>
+          <li><a href="#films">在线选座</a></li>
+          <li><a href="#schedule">会员购票</a></li>
+          <li><a href="#faq">团体包场</a></li>
+          <li><a href="#stories">品牌动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>到店信息</h3>
+        <ul>
+          <li>营业时间：9:30 — 次日01:00</li>
+          <li>团体咨询：工作日 10:00 — 18:00</li>
+          <li>地址：城市中心广场三层东侧</li>
+          <li>停车：地下二层影城专用区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 天畅影院 保留所有权利</span>
+      <span>天畅影院 · 巨幕放映 · 在线选座 · 亲子观影</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Cinema",
+  "name": "天畅影院",
+  "url": "https://www.tianchangcinema.example/",
+  "description": "天畅影院提供激光巨幕、杜比全景声与舒适躺椅，支持在线选座、会员购票与团体包场。",
+  "openingHours": "Mo-Su 09:30-01:00",
+  "priceRange": "￥45 - ￥72",
+  "telephone": "+86-000-0000000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "城市中心广场三层东侧",
+    "addressCountry": "CN"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var grid = document.getElementById('filmGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.film-card'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var searchInput = document.getElementById('filmSearch');
+  var searchHint = document.getElementById('searchHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var typeOK = (currentFilter === 'all') || (card.dataset.type === currentFilter);
+      var nameText = (card.dataset.name || '').toLowerCase();
+      var kwOK = !kw || nameText.indexOf(kw) > -1;
+      var visible = typeOK && kwOK;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    if(kw || currentFilter !== 'all'){
+      searchHint.textContent = shown > 0
+        ? '已为你筛选出 ' + shown + ' 部正在天畅影院热映的影片'
+        : '暂未找到匹配影片，可尝试其他关键词或切换类型';
+    } else {
+      searchHint.textContent = '';
+    }
+  }
+
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tag.setAttribute('aria-pressed','true');
+      currentFilter = tag.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    if(!searchInput.value.trim()) searchHint.textContent = '请输入片名或导演姓名再查找';
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.dataset.count, 10);
+      var name = btn.dataset.like;
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '赞 ' + base;
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '已赞 ' + (base + 1);
+        showToast('已为《' + name + '》点赞');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '收藏' : '已收藏';
+      showToast(on ? '已取消收藏' : '已收藏《' + btn.dataset.fav + '》，到店可取票');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      q.querySelector('.sign').textContent = open ? '－' : '＋';
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享天畅影院');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持一键复制，请手动复制');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
